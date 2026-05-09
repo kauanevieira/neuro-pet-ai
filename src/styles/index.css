@@ -1,0 +1,181 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --neon-cyan: #00ffcc;
+    --neon-magenta: #ff00ff;
+    --neon-blue: #0099ff;
+    --neon-green: #00ff88;
+    --bg-dark: #0a0a1a;
+    --bg-card: rgba(255, 255, 255, 0.04);
+    --border-glass: rgba(255, 255, 255, 0.08);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans bg-dark-900 text-white min-h-screen;
+    background-image:
+      radial-gradient(ellipse at 20% 50%, rgba(0, 153, 255, 0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(0, 255, 204, 0.06) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 80%, rgba(255, 0, 255, 0.05) 0%, transparent 50%);
+  }
+
+  /* Scrollbar estilo neon */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.03);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(0, 255, 204, 0.3);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 255, 204, 0.5);
+  }
+}
+
+@layer components {
+  /* Glass card base */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+  }
+
+  /* Neon text glow */
+  .neon-text-cyan {
+    color: var(--neon-cyan);
+    text-shadow: 0 0 10px rgba(0, 255, 204, 0.5), 0 0 20px rgba(0, 255, 204, 0.3);
+  }
+
+  .neon-text-magenta {
+    color: var(--neon-magenta);
+    text-shadow: 0 0 10px rgba(255, 0, 255, 0.5), 0 0 20px rgba(255, 0, 255, 0.3);
+  }
+
+  .neon-text-blue {
+    color: var(--neon-blue);
+    text-shadow: 0 0 10px rgba(0, 153, 255, 0.5), 0 0 20px rgba(0, 153, 255, 0.3);
+  }
+
+  /* Botões neon */
+  .btn-neon {
+    @apply px-4 py-2 rounded-lg font-medium text-sm transition-all duration-200;
+    border: 1px solid var(--neon-cyan);
+    color: var(--neon-cyan);
+    background: rgba(0, 255, 204, 0.05);
+  }
+  .btn-neon:hover {
+    background: rgba(0, 255, 204, 0.15);
+    box-shadow: 0 0 16px rgba(0, 255, 204, 0.3);
+  }
+  .btn-neon:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .btn-neon-magenta {
+    @apply px-4 py-2 rounded-lg font-medium text-sm transition-all duration-200;
+    border: 1px solid var(--neon-magenta);
+    color: var(--neon-magenta);
+    background: rgba(255, 0, 255, 0.05);
+  }
+  .btn-neon-magenta:hover {
+    background: rgba(255, 0, 255, 0.15);
+    box-shadow: 0 0 16px rgba(255, 0, 255, 0.3);
+  }
+
+  /* Input estilo glass */
+  .input-glass {
+    @apply w-full px-4 py-2 rounded-lg text-sm text-white outline-none transition-all duration-200;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .input-glass:focus {
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 0 2px rgba(0, 255, 204, 0.15);
+  }
+  .input-glass::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+  }
+
+  /* Badge de status */
+  .badge-online {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium;
+    background: rgba(0, 255, 136, 0.1);
+    border: 1px solid rgba(0, 255, 136, 0.3);
+    color: #00ff88;
+  }
+
+  .badge-offline {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium;
+    background: rgba(255, 77, 77, 0.1);
+    border: 1px solid rgba(255, 77, 77, 0.3);
+    color: #ff4d4d;
+  }
+
+  /* Token streaming cursor */
+  .streaming-cursor::after {
+    content: '▋';
+    animation: blink 1s step-end infinite;
+    color: var(--neon-cyan);
+  }
+
+  /* Slider neon */
+  .slider-neon {
+    @apply w-full h-1 rounded-full appearance-none cursor-pointer;
+    background: rgba(255, 255, 255, 0.1);
+    accent-color: var(--neon-cyan);
+  }
+  .slider-neon::-webkit-slider-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--neon-cyan);
+    box-shadow: 0 0 8px rgba(0, 255, 204, 0.6);
+    cursor: pointer;
+    -webkit-appearance: none;
+  }
+
+  /* Seção de título */
+  .section-title {
+    @apply text-xs font-semibold uppercase tracking-widest mb-3;
+    color: rgba(255, 255, 255, 0.4);
+  }
+
+  /* Linha separadora neon */
+  .divider-neon {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0, 255, 204, 0.3), transparent);
+    margin: 16px 0;
+  }
+}
+
+@layer utilities {
+  .text-xxs {
+    font-size: 0.65rem;
+    line-height: 1rem;
+  }
+
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
